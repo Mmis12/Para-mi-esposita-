@@ -1,0 +1,99 @@
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #0a0f1f, #000814);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+svg {
+    width: 650px;
+    height: 650px;
+    transition: transform 0.15s ease-in-out;
+}
+
+.texto {
+    fill: #ff1a1a;
+    font-family: 'Georgia', serif;
+    letter-spacing: 2px;
+    filter:
+        drop-shadow(0 0 8px #ff1a1a)
+        drop-shadow(0 0 15px #ff0033);
+}
+
+.centro {
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.borde {
+    font-size: 16.5px;
+}
+
+/* Brillo fuerte SOLO cuando late */
+.brillo {
+    filter:
+        drop-shadow(0 0 12px #ff1a1a)
+        drop-shadow(0 0 25px #ff0033)
+        drop-shadow(0 0 40px #ff0033);
+}
+@keyframes girar {
+    from { transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+.giro {
+transform-origin: 50% 50%;
+animation: girar 40s linear infinite;
+}
+#iniciar {
+    position: fixed;
+    bottom: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    border: none;
+    border-radius: 14px;
+    background: #ff1a1a;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff1a1a;
+    animation: parpadeo 2s infinite;
+}
+#iniciar {
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#iniciar.fade-out {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+
+@keyframes parpadeo {
+    0% { box-shadow: 0 0 10px #ff1a1a; }
+    50% { box-shadow: 0 0 25px #ff0033; }
+    100% { box-shadow: 0 0 10px #ff1a1a; }
+}
+.corazon-lluvia {
+    position: fixed;
+    top: -20px;
+    color: #ff1a1a;
+    pointer-events: none;
+    animation: caer 4s linear forwards;
+    text-shadow:
+        0 0 6px #ff1a1a,
+        0 0 12px #ff0033;
+}
+
+@keyframes caer {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
